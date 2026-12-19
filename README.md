@@ -6,21 +6,22 @@ Digital Communications · 3rd Year · Electronics & Communications Dept. · Facu
 
 ![MATLAB](https://img.shields.io/badge/MATLAB-R2019b%2B-orange)
 ![Toolbox](https://img.shields.io/badge/Part%201%20requires-Signal%20Processing%20Toolbox-blue)
-![Status](https://img.shields.io/badge/status-Parts%201%E2%80%932%20done%20%7C%20Part%203%20in%20progress-yellow)
+![Status](https://img.shields.io/badge/status-Parts%201%E2%80%934%20done-brightgreen)
 
 ---
 
 ## Overview
 
-This repository is a three-part simulation project that builds a digital communication link step by step. Every block (mapper, channel, demapper, BER counter) is written by hand in plain MATLAB with no `comm.*` toolbox objects, and every simulated curve is checked against a closed-form theoretical BER.
+This repository is a four-part simulation project that builds a digital communication link step by step. Parts 1–3 write every block (mapper, channel, demapper, BER counter) by hand in plain MATLAB with no `comm.*` toolbox objects, and Part 4 adds forward error correction (Hamming and BCH channel coding).
 
 | Part | Topic | Channel | Status |
 |------|-------|---------|--------|
 | **1** | Single-carrier system: BPSK, QPSK (Gray and non-Gray), 8PSK, 16-QAM, BFSK, plus BFSK PSD | AWGN | Done |
 | **2** | BER of BPSK, QPSK and 16-QAM with channel inversion at the receiver | Rayleigh flat fading, channel known at the receiver | Done |
-| **3** | OFDM transceiver: coding, interleaver, mapper, 256-point IFFT, cyclic extension | Rayleigh flat fading and frequency-selective fading | In progress |
+| **3** | OFDM transceiver: coding, interleaver, mapper, 256-point IFFT, cyclic prefix | Rayleigh flat fading and frequency-selective fading | Done |
+| **4** | Channel coding: Hamming (7,4), Hamming (15,11), and BCH (255,131) | AWGN | Done |
 
-> **Deadline:** all parts due 14 Dec 2026, 11:59 PM.
+> **Deadline:** Parts 1–3 due 14 Dec 2026, 11:59 PM · Part 4 due 21 Dec 2026, 11:59 PM.
 
 ---
 
@@ -28,9 +29,10 @@ This repository is a three-part simulation project that builds a digital communi
 
 1. [Part 1: Single-Carrier System](#part-1-single-carrier-system)
 2. [Part 2: Rayleigh Flat Fading](#part-2-rayleigh-flat-fading)
-3. [Part 3: OFDM System](#part-3-ofdm-system) *(to be continued)*
-4. [Getting Started](#getting-started)
-5. [Repository Structure](#repository-structure)
+3. [Part 3: OFDM System](#part-3-ofdm-system)
+4. [Part 4: Channel Coding](#part-4-channel-coding)
+5. [Getting Started](#getting-started)
+6. [Repository Structure](#repository-structure)
 
 ---
 
@@ -272,13 +274,13 @@ The AWGN reference curves overlaid in the comparison figures are the Part 1 expr
 
 | Scheme | Rayleigh BER | Rayleigh vs. AWGN |
 |--------|--------------|-------------------|
-| BPSK | ![BPSK over Rayleigh](part2-fading/results/BER%20Performance%20of%20BPSK%20over%20Rayleigh%20Flat%20Fading%20Channel.jpg) | ![BPSK Rayleigh vs AWGN](part2-fading/results/BPSK%20BER%20Comparison%20Rayleigh%20Flat%20Fading%20vs.%20AWGN%20Channel.jpg) |
-| QPSK | ![QPSK over Rayleigh](part2-fading/results/BER%20Performance%20of%20QPSK%20over%20Rayleigh%20Flat%20Fading%20Channel.jpg) | ![QPSK Rayleigh vs AWGN](part2-fading/results/QPSK%20BER%20Comparison%20Rayleigh%20Flat%20Fading%20vs.%20AWGN%20Channel.jpg) |
-| 16-QAM | ![16-QAM over Rayleigh](part2-fading/results/BER%20Performance%20of%2016-QAM%20over%20Rayleigh%20Flat%20Fading%20Channel.jpg) | ![16-QAM Rayleigh vs AWGN](part2-fading/results/16-QAM%20BER%20Comparison%20Rayleigh%20Flat%20Fading%20vs.%20AWGN%20Channel.jpg) |
+| BPSK | ![BPSK over Rayleigh](part2-fading/figures/BER%20Performance%20of%20BPSK%20over%20Rayleigh%20Flat%20Fading%20Channel.jpg) | ![BPSK Rayleigh vs AWGN](part2-fading/figures/BPSK%20BER%20Comparison%20Rayleigh%20Flat%20Fading%20vs.%20AWGN%20Channel.jpg) |
+| QPSK | ![QPSK over Rayleigh](part2-fading/figures/BER%20Performance%20of%20QPSK%20over%20Rayleigh%20Flat%20Fading%20Channel.jpg) | ![QPSK Rayleigh vs AWGN](part2-fading/figures/QPSK%20BER%20Comparison%20Rayleigh%20Flat%20Fading%20vs.%20AWGN%20Channel.jpg) |
+| 16-QAM | ![16-QAM over Rayleigh](part2-fading/figures/BER%20Performance%20of%2016-QAM%20over%20Rayleigh%20Flat%20Fading%20Channel.jpg) | ![16-QAM Rayleigh vs AWGN](part2-fading/figures/16-QAM%20BER%20Comparison%20Rayleigh%20Flat%20Fading%20vs.%20AWGN%20Channel.jpg) |
 
 **Overall comparison over the Rayleigh channel**
 
-![BPSK, QPSK and 16-QAM over Rayleigh](part2-fading/results/BER%20Comparison%20BPSK%2C%20QPSK%2C%20and%2016-QAM%20over%20Rayleigh%20Channel.jpg)
+![BPSK, QPSK and 16-QAM over Rayleigh](part2-fading/figures/BER%20Comparison%20BPSK%2C%20QPSK%2C%20and%2016-QAM%20over%20Rayleigh%20Channel.jpg)
 
 Running the script produces seven figures:
 
@@ -310,26 +312,30 @@ Running the script produces seven figures:
 
 # Part 3: OFDM System
 
-*To be continued.*
+Implemented in `part3-ofdm/ofdm_project_complete.m` using base MATLAB only (no Communications Toolbox objects).
 
-**Scope:** an OFDM link with the chain *coding → interleaver → mapper → 256-point IFFT → cyclic extension → channel → receiver*, evaluated over two channel models and with and without coding.
+**Scope:** an OFDM link with the chain *coding → interleaver → mapper → 256-point IFFT → cyclic prefix → channel → receiver*, evaluated with perfect CSI over two channel models (Rayleigh flat fading and frequency-selective fading with independent Rayleigh gains per subcarrier), both uncoded and with a rate-1/5 repetition code.
 
 | Block | Specification |
 |-------|---------------|
-| Coding | none, or rate-1/5 repetition code (51 data bits per QPSK symbol plus one padding zero to fill 256) |
-| Interleaver | $32 \times 16$ for QPSK, $32 \times 32$ for 16-QAM |
-| Mapper | same as the single-carrier system |
-| IFFT | 256 points |
-| Channels | Rayleigh flat fading; frequency-selective fading with each sub-channel independently Rayleigh-faded in the frequency domain |
+| Modulation | BPSK and Gray-coded 16-QAM |
+| Coding | none, or rate-1/5 repetition code (majority decoding) |
+| Interleaver | $16 \times 16$ for BPSK, $32 \times 32$ for 16-QAM |
+| IFFT / CP | 256-point IFFT, 16-sample cyclic prefix |
+| Outputs | BER & EVM curves, diagnostic snapshots, all-scenario BER heatmap, and `ofdm_project_results.mat` |
 
-Required output: BER vs. SNR for BPSK and 16-QAM, for both channels, with and without coding (4 cases per modulation).
+---
 
-| Item | Status |
-|------|--------|
-| Transmitter chain | ☐ |
-| Flat-fading receiver | ☐ |
-| Frequency-selective receiver | ☐ |
-| BER curves (4 cases per modulation) | ☐ |
+# Part 4: Channel Coding
+
+Part 4 evaluates forward error correction (FEC) codes over an AWGN channel with hard-decision decoding, comparing coded vs. uncoded BER at equal $E_b/N_0$ (referenced to information-bit energy $E_b$).
+
+| Task | Folder | Script | Code & Modulation | Notes |
+|------|--------|--------|-------------------|-------|
+| **Task 1** | `part4-coding/task1-hamming-7-4/` | `part4_task1_hamming74_bpsk.m` | Hamming (7,4) + BPSK | Manual encoder & syndrome decoder; optional toolbox cross-check |
+| **Task 2** | `part4-coding/task2-hamming-15-11/` | `part4_task2_hamming1511_bpsk.m` | Hamming (15,11) + BPSK | Uses `encode`/`decode` (`'hamming/binary'`) |
+| **Task 3** | `part4-coding/task3-bch-255-131/` | `part4_task3_bch255131_qam.m` | BCH (255,131) + 16-QAM / QPSK | Uses `comm.BCHEncoder` / `comm.BCHDecoder` (note: handout heading says "Hamming", body specifies BCH) |
+| **Integration** | `part4-coding/integration/` | `part4_all_tasks.m` | All 3 tasks combined | Self-contained script running Tasks 1–3 sequentially |
 
 ---
 
@@ -337,14 +343,16 @@ Required output: BER vs. SNR for BPSK and 16-QAM, for both channels, with and wi
 
 **Requirements**
 
-- MATLAB R2019b or later (local functions inside scripts are used in Part 2)
-- Signal Processing Toolbox for Part 1 (`pwelch`, `hamming`); Part 2 needs no toolbox
+- MATLAB R2019b or later (local functions inside scripts are used in Parts 2 and 4)
+- Signal Processing Toolbox for Part 1 (`pwelch`, `hamming`)
+- Communications Toolbox for Part 4 Tasks 2–3 and the integration script (optional cross-check in Task 1)
+- Parts 2 and 3 require no extra toolboxes
 
 **Run Part 1**
 
 ```matlab
 cd part1-awgn
-Part_1
+part1_awgn_ber
 ```
 
 The script runs end to end: it generates the data, simulates every scheme across the $E_b/N_0$ sweep, prints the BER table, and opens all nine figures.
@@ -356,7 +364,28 @@ cd part2-fading
 part2_ber_analysis
 ```
 
-The script simulates BPSK, QPSK and 16-QAM over the Rayleigh channel and opens all seven figures. Export them into `results/` to refresh the images shown above.
+The script simulates BPSK, QPSK and 16-QAM over the Rayleigh channel and opens all seven figures. Export them into `figures/` to refresh the images shown above.
+
+**Run Part 3**
+
+```matlab
+cd part3-ofdm
+results = ofdm_project_complete();
+```
+
+The function simulates all 8 scenarios (2 modulations × 2 channels × coded/uncoded), saves PNG figures to `OFDM_figures/`, and writes `ofdm_project_results.mat`.
+
+**Run Part 4**
+
+```matlab
+% Individual tasks
+cd part4-coding/task1-hamming-7-4; part4_task1_hamming74_bpsk
+cd part4-coding/task2-hamming-15-11; part4_task2_hamming1511_bpsk
+cd part4-coding/task3-bch-255-131; part4_task3_bch255131_qam
+
+% Or all three tasks together
+cd part4-coding/integration; part4_all_tasks
+```
 
 **Tuning**
 
@@ -373,19 +402,46 @@ The script simulates BPSK, QPSK and 16-QAM over the Rayleigh channel and opens a
 ```
 ber-analysis-awgn-fading-ofdm/
 ├── README.md
-├── part1-awgn/                    # Single carrier over AWGN
-│   ├── Part_1.m
-│   └── figures/                   # 9 result figures (.png)
-├── part2-fading/                  # Rayleigh flat fading
+├── part1-awgn/                                   # Single carrier over AWGN
+│   ├── part1_awgn_ber.m
+│   └── figures/                                  # 9 result figures (.png)
+├── part2-fading/                                 # Rayleigh flat fading
 │   ├── part2_ber_analysis.m
-│   └── results/                   # 7 result figures (.jpg)
-├── part3-ofdm/                    # OFDM
+│   └── figures/                                  # 7 result figures (.jpg)
+├── part3-ofdm/                                   # OFDM transceiver
 │   └── ofdm_project_complete.m
-└── docs/                          # Assignment reports
-    ├── Part1_Report.docx
-    ├── Part1_Report.pdf
-    ├── Part3_Report_V3.docx
-    └── Part3_Report_V3.pdf
+├── part4-coding/                                 # Channel coding (AWGN)
+│   ├── task1-hamming-7-4/
+│   │   ├── part4_task1_hamming74_bpsk.m
+│   │   └── figures/                              # 3 result figures (.png)
+│   ├── task2-hamming-15-11/
+│   │   ├── part4_task2_hamming1511_bpsk.m
+│   │   └── figures/                              # 1 result figure (.jpg)
+│   ├── task3-bch-255-131/
+│   │   └── part4_task3_bch255131_qam.m
+│   └── integration/
+│       └── part4_all_tasks.m
+└── docs/                                         # Assignments and reports
+    ├── assignments/                              # Project specification handouts
+    │   ├── Part1_Assignment.pdf
+    │   ├── Part2_Assignment.pdf
+    │   ├── Part3_Assignment.pdf
+    │   └── Part4_Assignment.pdf
+    ├── part1/
+    │   ├── Part1_Report.docx
+    │   └── Part1_Report.pdf
+    ├── part2/
+    │   ├── Part2_Report.docx
+    │   └── Part2_Report.pdf
+    ├── part3/
+    │   ├── Part3_Report.docx
+    │   └── Part3_Report.pdf
+    └── part4/
+        ├── Part4_Task1_Hamming_7_4_Report.docx
+        ├── Part4_Task1_Hamming_7_4_Report.pdf
+        ├── Part4_Task2_Hamming_15_11_Report.pdf
+        ├── Part4_Task3_BCH_255_131_Report.pdf
+        └── Part4_Integration_Coded_BER_Report.pdf
 ```
 
 ## Acknowledgements
