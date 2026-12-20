@@ -373,7 +373,7 @@ cd part3-ofdm
 results = ofdm_project_complete();
 ```
 
-The function simulates all 8 scenarios (2 modulations × 2 channels × coded/uncoded), saves PNG figures to `OFDM_figures/`, and writes `ofdm_project_results.mat`.
+The function simulates all 8 scenarios (2 modulations × 2 channels × coded/uncoded), saves PNG figures to `figures/`, and writes `ofdm_project_results.mat`.
 
 **Run Part 4**
 
@@ -409,7 +409,8 @@ ber-analysis-awgn-fading-ofdm/
 │   ├── part2_ber_analysis.m
 │   └── figures/                                  # 7 result figures (.jpg)
 ├── part3-ofdm/                                   # OFDM transceiver
-│   └── ofdm_project_complete.m
+│   ├── ofdm_project_complete.m
+│   └── figures/                                  # 21 result & diagnostic figures (.png)
 ├── part4-coding/                                 # Channel coding (AWGN)
 │   ├── task1-hamming-7-4/
 │   │   ├── part4_task1_hamming74_bpsk.m
@@ -418,7 +419,8 @@ ber-analysis-awgn-fading-ofdm/
 │   │   ├── part4_task2_hamming1511_bpsk.m
 │   │   └── figures/                              # 1 result figure (.jpg)
 │   ├── task3-bch-255-131/
-│   │   └── part4_task3_bch255131_qam.m
+│   │   ├── part4_task3_bch255131_qam.m
+│   │   └── figures/                              # 1 result figure (.png)
 │   └── integration/
 │       └── part4_all_tasks.m
 └── docs/                                         # Assignments and reports

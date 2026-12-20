@@ -42,7 +42,8 @@ function results = ofdm_project_complete()
 clc; close all; rng(42, 'twister');
 
 % Output folder: every figure is saved as an individual PNG file.
-figDir = fullfile(pwd, 'OFDM_figures');
+scriptDir = fileparts(mfilename('fullpath'));
+figDir = fullfile(scriptDir, 'figures');
 if ~exist(figDir, 'dir')
     mkdir(figDir);
 end
@@ -259,8 +260,7 @@ results.cpLen = cpLen;
 results.nFrames = nFrames;
 results.nOFDMSymbolsPerFrame = nOFDMSymbolsPerFrame;
 results.diagnostics = diagnostics;
-save('ofdm_project_results.mat','results');
-
+save(fullfile(scriptDir, 'ofdm_project_results.mat'),'results');
 fprintf('\nResults saved to ofdm_project_results.mat\n');
 fprintf('Figures saved in: %s\n', figDir);
 end

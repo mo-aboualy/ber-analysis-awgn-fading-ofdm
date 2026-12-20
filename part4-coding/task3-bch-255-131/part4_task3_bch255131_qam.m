@@ -66,7 +66,7 @@ BER_th_16qam = (3/4) * qfunc(sqrt(0.8*EbN0_lin));
 BERc = BER_coded;  BERu = BER_uncoded;
 BERc(BERc == 0) = NaN;  BERu(BERu == 0) = NaN;
 
-figure;
+f = figure('Color', 'w');
 semilogy(EbN0_dB, BERu(1,:), 'bo-',  'LineWidth', 1.5); hold on;
 semilogy(EbN0_dB, BERc(1,:), 'rs-',  'LineWidth', 1.5);
 semilogy(EbN0_dB, BERu(2,:), 'bo--', 'LineWidth', 1.2);
@@ -80,7 +80,14 @@ title('16-QAM and QPSK with (255,131) BCH Code vs Uncoded');
 legend('Uncoded 16-QAM (sim)', 'BCH 16-QAM', ...
        'Uncoded QPSK (sim)',   'BCH QPSK', ...
        'Theory 16-QAM', 'Theory QPSK', 'Location', 'southwest');
-
+%% Save figure
+scriptDir = fileparts(mfilename('fullpath'));
+figDir = fullfile(scriptDir, 'figures');
+if ~exist(figDir, 'dir'), mkdir(figDir); end
+outFile = fullfile(figDir, 'BER_BCH_255_131_16QAM_vs_QPSK.png');
+saveas(f, outFile);
+% Or for sharper PPT slides (MATLAB R2020a+):
+% exportgraphics(f, outFile, 'Resolution', 300);
 %% (b) Coding gain at target BERs and crossover point
 names   = {'16-QAM', 'QPSK'};
 targets = [1e-3 1e-4];
