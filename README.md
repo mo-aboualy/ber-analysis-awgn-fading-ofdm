@@ -31,8 +31,9 @@ This repository is a four-part simulation project that builds a digital communic
 2. [Part 2: Rayleigh Flat Fading](#part-2-rayleigh-flat-fading)
 3. [Part 3: OFDM System](#part-3-ofdm-system)
 4. [Part 4: Channel Coding](#part-4-channel-coding)
-5. [Getting Started](#getting-started)
-6. [Repository Structure](#repository-structure)
+5. [Full Project Report](#full-project-report)
+6. [Getting Started](#getting-started)
+7. [Repository Structure](#repository-structure)
 
 ---
 
@@ -339,6 +340,20 @@ Part 4 evaluates forward error correction (FEC) codes over an AWGN channel with 
 
 ---
 
+# Full Project Report
+
+A single unified report covers all four parts: theory, simulation method, results, conclusions, and the complete MATLAB listings in an appendix.
+
+| | |
+|---|---|
+| **PDF** | [`docs/full-report/Digital_Comm_Report.pdf`](docs/full-report/Digital_Comm_Report.pdf) (69 pages) |
+| **LaTeX source** | [`docs/full-report/main.tex`](docs/full-report/main.tex), with `code/` and `figures/` beside it |
+| **Build** | `pdflatex main.tex` (run twice), or upload the folder to Overleaf |
+
+See [`docs/full-report/README.md`](docs/full-report/README.md) for the chapter list and rebuild steps. The per-part reports remain under `docs/part1/` to `docs/part4/`.
+
+---
+
 ## Getting Started
 
 **Requirements**
@@ -424,6 +439,12 @@ ber-analysis-awgn-fading-ofdm/
 │   └── integration/
 │       └── part4_all_tasks.m
 └── docs/                                         # Assignments and reports
+    ├── full-report/                              # Unified report, Parts 1–4
+    │   ├── Digital_Comm_Report.pdf
+    │   ├── main.tex                              # LaTeX source
+    │   ├── code/                                 # MATLAB listings used in Appendix A
+    │   ├── figures/                              # figures and logos used by main.tex
+    │   └── README.md
     ├── assignments/                              # Project specification handouts
     │   ├── Part1_Assignment.pdf
     │   ├── Part2_Assignment.pdf
