@@ -297,24 +297,14 @@ matWave_ModelA          = (bits_PSD == 0) * s_bb1_ModelA + ...
                           (bits_PSD == 1) * s_bb2_ModelA;
 txWave_BFSK_ModelA      = reshape(matWave_ModelA.', 1, []);
 
-% --- 5.2 Model B Waveform: Symmetric Carrier fc = (f1 + f2) / 2 ---
-s_bb1_ModelB            = A_env * exp(-1j * pi * (1 / Tb) * t_bit);
-s_bb2_ModelB            = A_env * exp(+1j * pi * (1 / Tb) * t_bit);
 
-matWave_ModelB          = (bits_PSD == 0) * s_bb1_ModelB + ...
-                          (bits_PSD == 1) * s_bb2_ModelB;
-txWave_BFSK_ModelB      = reshape(matWave_ModelB.', 1, []);
-
-% --- 5.3 Estimate Baseband PSD via Welch's Method ---
+% --- 5.2 Estimate Baseband PSD via Welch's Method ---
 windowLen               = 2048;
 nOverlap                = windowLen / 2;
 nFFT                    = 4096;
 
 [psd_ModelA, f_vec]     = pwelch(txWave_BFSK_ModelA, hamming(windowLen), ...
                                  nOverlap, nFFT, Fs, 'centered');
-[psd_ModelB, ~]         = pwelch(txWave_BFSK_ModelB, hamming(windowLen), ...
-                                 nOverlap, nFFT, Fs, 'centered');
-
 % Normalized frequency vector (f * Tb)
 f_norm                  = f_vec * Tb;
 
@@ -475,19 +465,6 @@ title('Simulated Baseband PSD of BFSK ($f_c = f_1$, Tones at $0$ and $1/T_b$)', 
       'Interpreter', 'latex', 'FontSize', titleFontSize);
 legend({'Simulated Baseband PSD ($f_c = f_1$)'}, 'Interpreter', 'latex', 'Location', 'northeast', 'FontSize', 10);
 
-% -------------------------------------------------------------------------
-% Figure 9: BFSK Baseband Equivalent PSD - Symmetric Carrier fc = (f1+f2)/2 (Task 1.5)
-% -------------------------------------------------------------------------
-figure('Name', 'Fig 9: BFSK Baseband PSD (Symmetric fc)', 'NumberTitle', 'off', 'Color', 'w');
-plot(f_norm, 10 * log10(psd_ModelB / max(psd_ModelB)), 'r-', 'LineWidth', 1.5);
-grid on; box on;
-xlim([-4, 4]); ylim([-50, 5]);
-set(gca, 'FontSize', axisFontSize);
-xlabel('Normalized Frequency $(f - f_c)T_b$', 'Interpreter', 'latex', 'FontSize', titleFontSize);
-ylabel('Normalized PSD $\mathrm{(dB)}$', 'Interpreter', 'latex', 'FontSize', titleFontSize);
-title('Simulated Baseband PSD of BFSK ($f_c = \frac{f_1+f_2}{2}$, Tones at $\pm \frac{1}{2T_b}$)', ...
-      'Interpreter', 'latex', 'FontSize', titleFontSize);
-legend({'Simulated Baseband PSD ($f_c = (f_1+f_2)/2$)'}, 'Interpreter', 'latex', 'Location', 'northeast', 'FontSize', 10);
 end
 
 
